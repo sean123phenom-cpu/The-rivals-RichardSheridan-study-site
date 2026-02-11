@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Rivals | Sean The Great Study Guide</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    /* --- RESET & VARIABLES --- */
+    :root {
+        --primary: #2c3e50;
+        --accent: #4CAF50;
+        --bg-grad: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        --glass: rgba(255, 255, 255, 0.95);
+        --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    html { scroll-behavior: smooth; }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: var(--bg-grad);
+        color: #333;
+        line-height: 1.6;
+        padding-top: 80px;
+    }
+
+    h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--primary); }
+    h2 { font-size: 2.2rem; margin-bottom: 25px; position: relative; display: inline-block; }
+    h2::after { content: ''; display: block; width: 60px; height: 4px; background: var(--accent); margin-top: 8px; border-radius: 2px; }
+
+    /* --- NAVIGATION --- */
+    nav {
+        position: fixed; top: 0; width: 100%; background: var(--glass); backdrop-filter: blur(10px);
+        padding: 15px 30px; z-index: 1000; box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-weight: 700; font-size: 1.2rem; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }
+    nav ul { list-style: none; display: flex; gap: 25px; }
+    nav ul li a { text-decoration: none; color: var(--primary); font-weight: 500; font-size: 0.95rem; transition: color 0.3s; }
+    nav ul li a:hover { color: var(--accent); }
+
+    /* --- LAYOUT --- */
+    section { max-width: 1000px; margin: 0 auto 80px; padding: 0 20px; opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+    section.visible { opacity: 1; transform: translateY(0); }
+
+    /* --- CARDS --- */
+    .card {
+        background: white; padding: 30px; border-radius: 16px; box-shadow: var(--shadow); margin-bottom: 25px;
+        transition: transform 0.3s ease; border-left: 5px solid transparent;
+    }
+    .card:hover { transform: translateY(-5px); border-left-color: var(--accent); }
+    .card h3 { font-size: 1.4rem; margin-bottom: 10px; color: var(--primary); }
+    .card p { margin-bottom: 10px; }
+    .quote-box { background: #f9f9f9; padding: 15px; border-left: 4px solid #888; margin: 15px 0; font-style: italic; }
+
+    /* --- RELATIONSHIP MAP STYLES --- */
+    .map-box {
+        display: flex; flex-direction: column; gap: 15px;
+        background: #f8f9fa; padding: 20px; border-radius: 10px; border: 1px solid #ddd;
+    }
+    .relation-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .char-box {
+        background: var(--primary); color: white; padding: 8px 15px; border-radius: 5px; font-weight: 600; font-size: 0.9rem;
+    }
+    .arrow { color: #666; font-size: 1.2rem; font-weight: bold; }
+    .label { font-size: 0.85rem; color: #555; background: #e9ecef; padding: 4px 8px; border-radius: 4px; }
+    .alias { background: var(--accent); }
+
+    /* --- MALAPROP TABLE --- */
+    .table-container { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+    th { background: var(--primary); color: white; font-weight: 600; }
+    tr:nth-child(even) { background-color: #f9f9f9; }
+    tr:hover { background-color: #f1f1f1; }
+
+    /* --- QUIZ STYLES --- */
+    .quiz-question { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 20px; }
+    .option-btn {
+        display: block; width: 100%; text-align: left; padding: 12px 15px; margin: 8px 0;
+        border: 2px solid #eee; border-radius: 8px; background: white; cursor: pointer; font-size: 0.95rem; transition: all 0.2s;
+    }
+    .option-btn:hover:not(:disabled) { background: #f9f9f9; border-color: #ddd; }
+    .correct { background: #d4edda !important; border-color: #c3e6cb !important; color: #155724; }
+    .wrong { background: #f8d7da !important; border-color: #f5c6cb !important; color: #721c24; }
+    .option-btn:disabled { cursor: default; opacity: 0.8; }
+
+    /* --- BUTTONS --- */
+    .btn {
+        background: var(--accent); color: white; padding: 12px 25px; border: none; border-radius: 50px;
+        cursor: pointer; font-weight: 600; box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3); transition: background 0.3s;
+        display: inline-block; margin-top: 15px;
+    }
+    .btn:hover { background: #388E3C; }
+    .score-box { font-size: 1.2rem; font-weight: bold; color: var(--primary); padding: 20px; background: #fff; border-radius: 12px; text-align: center; margin-top: 20px; box-shadow: var(--shadow); }
+
+    /* --- BACK TO TOP BUTTON --- */
+    #backToTop {
+        position: fixed; bottom: 30px; right: 30px; z-index: 999;
+        background: var(--primary); color: white; border: none;
+        width: 50px; height: 50px; border-radius: 50%;
+        font-size: 24px; cursor: pointer; opacity: 0; pointer-events: none;
+        transition: opacity 0.3s, transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    #backToTop.show { opacity: 1; pointer-events: all; }
+    #backToTop:hover { background: var(--accent); transform: translateY(-3px); }
+
+    footer { text-align: center; padding: 40px; background: var(--primary); color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+
+    @media (max-width: 768px) {
+        nav { flex-direction: column; padding: 15px; }
+        nav ul { margin-top: 15px; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        nav ul li a { font-size: 0.85rem; }
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Sean The Great</div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#map">Map</a></li>
+        <li><a href="#summaries">Summaries</a></li>
+        <li><a href="#malaprop">Malapropisms</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+    </ul>
+</nav>
+
+<section id="home">
+    <div class="card" style="text-align: center; border-left: none;">
+        <h1 style="font-size: 3rem; margin-bottom: 10px;">The Rivals</h1>
+        <p style="font-style: italic; color: #666; margin-bottom: 20px;">by Richard Brinsley Sheridan (1775)</p>
+        <p><strong>Comprehensive University Study Guide</strong></p>
+        <p>Detailed Summaries, Character Maps, Key Quotes, and a 30-Question Exam Prep Quiz.</p>
+    </div>
+</section>
+
+<section id="map">
+    <h2>Character Relationship Map</h2>
+    <div class="card">
+        <p>The plot relies on mistaken identities. Use this map to track who is who.</p>
+        
+        <div class="map-box">
+            <h3 style="font-size:1.1rem; border-bottom:1px solid #ddd; padding-bottom:5px;">The Central Deception</h3>
+            <div class="relation-row">
+                <div class="char-box">Jack Absolute</div>
+                <div class="arrow">➡</div>
+                <div class="label">Disguises himself as</div>
+                <div class="arrow">➡</div>
+                <div class="char-box alias">Ensign Beverley</div>
+            </div>
+        </div>
+
+        <div class="map-box" style="margin-top:15px;">
+            <h3 style="font-size:1.1rem; border-bottom:1px solid #ddd; padding-bottom:5px;">The Love Triangle</h3>
+            <div class="relation-row">
+                <div class="char-box">Lydia Languish</div>
+                <div class="arrow">❤</div>
+                <div class="label">Loves (thinks he is poor)</div>
+                <div class="arrow">➡</div>
+                <div class="char-box alias">Ensign Beverley</div>
+            </div>
+            <div class="relation-row">
+                <div class="char-box">Lydia Languish</div>
+                <div class="arrow">❌</div>
+                <div class="label">Refuses to marry</div>
+                <div class="arrow">➡</div>
+                <div class="char-box">Jack Absolute</div>
+            </div>
+        </div>
+
+        <div class="map-box" style="margin-top:15px;">
+            <h3 style="font-size:1.1rem; border-bottom:1px solid #ddd; padding-bottom:5px;">The Rivals (Who wants Lydia?)</h3>
+            <div class="relation-row">
+                <div class="char-box">Bob Acres</div>
+                <div class="label">Rival to</div>
+                <div class="char-box alias">Beverley</div>
+            </div>
+            <div class="relation-row">
+                <div class="char-box">Sir Lucius</div>
+                <div class="label">Rival to</div>
+                <div class="char-box">Jack Absolute</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="summaries">
+    <h2>Act-by-Act Breakdown</h2>
+    
+    <div class="card">
+        <h3>Act I: The Setup</h3>
+        <p><strong>Scene 1:</strong> A street in Bath. Fag (Captain Absolute’s servant) meets Thomas. They discuss the Captain's deception: he is posing as "Ensign Beverley" to woo Lydia Languish, a wealthy heiress obsessed with sentimental novels.</p>
+        <p><strong>Scene 2:</strong> Lydia’s dressing room. Mrs. Malaprop berates Lydia for reading "trash," showcasing her famous linguistic errors. Sir Anthony arrives to arrange a marriage for his son (Jack Absolute) to Lydia, not knowing Jack is already wooing her as Beverley.</p>
+    </div>
+
+    <div class="card">
+        <h3>Act II: The Conflict</h3>
+        <p><strong>Scene 1:</strong> Jack Absolute’s lodgings. Sir Anthony demands Jack marry a woman of his choosing. Jack refuses (not knowing it's Lydia), leading to a furious argument where Sir Anthony disowns him.</p>
+        <p><strong>Scene 2:</strong> Jack discovers the "chosen wife" is actually Lydia. He is overjoyed but realizes he must keep up the "Beverley" disguise to satisfy Lydia’s romantic whims.</p>
+    </div>
+
+    <div class="card">
+        <h3>Act III: The Deception Deepens</h3>
+        <p><strong>Scene 1:</strong> Jack (as himself) reconciles with his father, pretending to be a dutiful son.</p>
+        <p><strong>Scene 2:</strong> Mrs. Malaprop’s lodgings. Jack (as himself) visits Mrs. Malaprop. He gains permission to woo Lydia by pretending to hate "Beverley."</p>
+    </div>
+
+    <div class="card">
+        <h3>Act IV: The Challenge</h3>
+        <p><strong>Scene 1:</strong> Bob Acres challenges "Ensign Beverley" to a duel, encouraged by Sir Lucius O’Trigger.</p>
+        <p><strong>Scene 2:</strong> Jack is exposed as both Jack Absolute AND Ensign Beverley. Lydia is furious because the "romantic poverty" she dreamed of was a lie.</p>
+    </div>
+
+    <div class="card">
+        <h3>Act V: The Resolution</h3>
+        <p><strong>Scene 1:</strong> The Duel at King’s Mead Fields. Acres is terrified when he realizes his rival is his friend Jack. Sir Anthony arrives to stop the fight. Jack and Lydia reconcile (she accepts reality over romance).</p>
+    </div>
+</section>
+
+<section id="malaprop">
+    <h2>Mrs. Malaprop's Decoder</h2>
+    <div class="card">
+        <p>Mrs. Malaprop tries to sound educated by using long words, but she constantly chooses the wrong ones. This is the source of the play's comedy.</p>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th width="35%">She Says...</th>
+                        <th width="20%">She Means...</th>
+                        <th>Why It's Funny (Analysis)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>"The very <strong>pineapple</strong> of politeness!"</td>
+                        <td>Pinnacle</td>
+                        <td>She confuses a tropical fruit with the highest point or peak of perfection.</td>
+                    </tr>
+                    <tr>
+                        <td>"She's as headstrong as an <strong>allegory</strong> on the banks of the Nile."</td>
+                        <td>Alligator</td>
+                        <td>She confuses a reptile with a literary device (a story with hidden meaning).</td>
+                    </tr>
+                    <tr>
+                        <td>"Illiterate him quite from your memory."</td>
+                        <td>Obliterate</td>
+                        <td>"Illiterate" means unable to read; she means to wipe him from memory entirely.</td>
+                    </tr>
+                    <tr>
+                        <td>"A nice <strong>derangement</strong> of epitaphs!"</td>
+                        <td>Arrangement of epithets</td>
+                        <td>She means a nice selection of descriptive words, but accidentally says a "mental disturbance of tombstone inscriptions."</td>
+                    </tr>
+                    <tr>
+                        <td>"Geometry of <strong>contagious</strong> countries."</td>
+                        <td>Geography / Contiguous</td>
+                        <td>She mixes up the study of land (Geography) with math (Geometry), and neighbors (Contiguous) with disease (Contagious).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section id="quotes">
+    <h2>Key Quotes & Analysis</h2>
+    <div class="card">
+        <h3>Lydia Languish (Romantic Idealism)</h3>
+        <div class="quote-box">"How persuasive are his words! how charming will poverty be with him!"</div>
+        <p><strong>Analysis:</strong> Shows her delusion. She views poverty as an aesthetic or a romantic adventure, highlighting her privilege and naivety.</p>
+    </div>
+
+    <div class="card">
+        <h3>Sir Lucius O'Trigger (Honor Culture)</h3>
+        <div class="quote-box">"The quarrel is a very pretty quarrel as it stands; we should only spoil it by trying to explain it."</div>
+        <p><strong>Analysis:</strong> Satirizes the absurdity of dueling. The form of the argument matters more than the actual reason or truth.</p>
+    </div>
+</section>
+
+<section id="quiz">
+    <h2>Exam Prep Quiz (30 Questions)</h2>
+    <div class="card">
+        <div id="quizContainer"></div>
+        <div id="scoreBox" class="score-box" style="display:none;"></div>
+        <button class="btn" onclick="resetQuiz()" style="background: #777; margin-top:20px;">Reset Quiz</button>
+    </div>
+</section>
+
+<button id="backToTop" onclick="scrollToTop()">&#8593;</button>
+
+<footer>
+    <p>© 2026 Sean The Great | Digital Literature Educator</p>
+</footer>
+
+<script>
+// ANIMATION
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("visible"); });
+}, { threshold: 0.15 });
+document.querySelectorAll("section").forEach(section => observer.observe(section));
+
+// BACK TO TOP LOGIC
+const backToTopBtn = document.getElementById("backToTop");
+window.onscroll = function() {
+    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        backToTopBtn.classList.add("show");
+    } else {
+        backToTopBtn.classList.remove("show");
+    }
+};
+function scrollToTop() {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// QUIZ DATA (30 QUESTIONS)
+const quizData = [
+    {q:"Who disguises himself as Ensign Beverley?",o:["Jack Absolute","Faulkland","Sir Anthony","Acres"],a:"Jack Absolute"},
+    {q:"Mrs. Malaprop is famous for misusing?",o:["Money","Weapons","Words","Authority"],a:"Words"},
+    {q:"What literary genre is The Rivals?",o:["Tragedy","Epic Poem","Comedy of Manners","Gothic Horror"],a:"Comedy of Manners"},
+    {q:"Lydia Languish is obsessed with?",o:["Sentimental Novels","Politics","French Fashion","Gardening"],a:"Sentimental Novels"},
+    {q:"Which city is the play set in?",o:["London","Bath","Dublin","Verona"],a:"Bath"},
+    {q:"Faulkland's primary flaw is?",o:["Greed","Cowardice","Excessive Jealousy","Dishonesty"],a:"Excessive Jealousy"},
+    {q:"What does the duel scene satirize?",o:["War","Honour Culture","Fencing Skills","The Law"],a:"Honour Culture"},
+    {q:"Who is Lydia's guardian?",o:["Sir Anthony","Lady Sneerwell","Mrs. Malaprop","Julia"],a:"Mrs. Malaprop"},
+    {q:"Jack Absolute is the son of?",o:["Sir Lucius","Sir Anthony","Bob Acres","Fag"],a:"Sir Anthony"},
+    {q:"How does the play end?",o:["Tragic death","Unresolved cliffhanger","Romantic Reconciliation","A war starts"],a:"Romantic Reconciliation"},
+    {q:"Which character challenges 'Beverley' to a duel?",o:["Bob Acres","Sir Anthony","Faulkland","David"],a:"Bob Acres"},
+    {q:"What does Mrs. Malaprop call an alligator?",o:["An allegory","A lizard","A dragon","A monster"],a:"An allegory"},
+    {q:"Who is Jack Absolute's servant?",o:["David","Thomas","Fag","Lucy"],a:"Fag"},
+    {q:"Why does Lydia want to marry a poor man?",o:["To save money","For romantic rebellion","She hates money","Her father said so"],a:"For romantic rebellion"},
+    {q:"Who is the Irish fortune hunter?",o:["Sir Lucius O'Trigger","Bob Acres","Faulkland","Jack"],a:"Sir Lucius O'Trigger"},
+    {q:"What does 'Malaprop' come from?",o:["Malaria","Malapropos (inappropriate)","Malicious","Lady Macbeth"],a:"Malapropos (inappropriate)"},
+    {q:"Who acts as the go-between delivering letters?",o:["Lucy","Fag","Thomas","Julia"],a:"Lucy"},
+    {q:"Sir Anthony represents which archetype?",o:["The tyrannical father","The young lover","The fool","The trickster"],a:"The tyrannical father"},
+    {q:"What does Faulkland believe about love?",o:["It should be easy","It requires constant anxiety","It is for fools","It is financial"],a:"It requires constant anxiety"},
+    {q:"Where does the duel take place?",o:["The Royal Crescent","King's Mead Fields","The Pump Room","London"],a:"King's Mead Fields"},
+    {q:"What pseudonym does Mrs. Malaprop use in letters?",o:["Delia","Celia","Queen Mab","Lucretia"],a:"Delia"},
+    {q:"Why is Sir Anthony angry with Jack in Act II?",o:["Jack spent all his money","Jack refuses to marry blindly","Jack joined the army","Jack insulted him"],a:"Jack refuses to marry blindly"},
+    {q:"Bob Acres tries to adopt a new method of?",o:["Dancing","Swearing (Referential Oaths)","Singing","Cooking"],a:"Swearing (Referential Oaths)"},
+    {q:"Who says 'I love to be in love'?",o:["Lydia","Julia","Mrs. Malaprop","Jack"],a:"Lydia"},
+    {q:"The play was first performed in?",o:["1775","1800","1605","1920"],a:"1775"},
+    {q:"Which character is the voice of reason/moderation?",o:["Julia","Lydia","Mrs. Malaprop","Acres"],a:"Julia"},
+    {q:"Sheridan was a member of?",o:["The Army","Parliament","The Clergy","The Royal Family"],a:"Parliament"},
+    {q:"What reveals Jack's identity to Lydia?",o:["Sir Anthony introduces him","He confesses","A letter is found","Lucy tells her"],a:"Sir Anthony introduces him"},
+    {q:"Does the duel actually happen?",o:["Yes, one dies","Yes, both wounded","No, it is stopped","They fight with fists"],a:"No, it is stopped"},
+    {q:"The 'Rivals' in the title refers to?",o:["Jack vs Beverley (himself)","Jack vs Faulkland","Lydia vs Julia","Acres vs Lucius"],a:"Jack vs Beverley (himself)"}
+];
+
+let score = 0;
+let answeredCount = 0;
+
+function initQuiz() {
+    const container = document.getElementById("quizContainer");
+    container.innerHTML = "";
+    score = 0;
+    answeredCount = 0;
+    document.getElementById("scoreBox").style.display = "none";
+
+    quizData.forEach((item, index) => {
+        const qDiv = document.createElement("div");
+        qDiv.classList.add("quiz-question");
+        
+        const qTitle = document.createElement("p");
+        qTitle.innerHTML = `<strong>${index + 1}. ${item.q}</strong>`;
+        qTitle.style.marginBottom = "10px";
+        qDiv.appendChild(qTitle);
+
+        item.o.forEach(option => {
+            const btn = document.createElement("button");
+            btn.classList.add("option-btn");
+            btn.innerText = option;
+            btn.onclick = () => checkAnswer(btn, item.a, qDiv);
+            qDiv.appendChild(btn);
+        });
+        container.appendChild(qDiv);
+    });
+}
+
+function checkAnswer(selectedBtn, correctVal, parentDiv) {
+    const allBtns = parentDiv.querySelectorAll("button");
+    allBtns.forEach(btn => btn.disabled = true);
+
+    if (selectedBtn.innerText === correctVal) {
+        selectedBtn.classList.add("correct");
+        score++;
+    } else {
+        selectedBtn.classList.add("wrong");
+        allBtns.forEach(btn => { if (btn.innerText === correctVal) btn.classList.add("correct"); });
+    }
+    answeredCount++;
+    updateScoreDisplay();
+}
+
+function updateScoreDisplay() {
+    const scoreBox = document.getElementById("scoreBox");
+    scoreBox.style.display = "block";
+    scoreBox.innerHTML = `Current Score: ${score} / ${quizData.length}`;
+    if (answeredCount === quizData.length) {
+        let msg = score >= 25 ? "Outstanding! You are ready for the exam." : "Good practice. Review the summaries again.";
+        scoreBox.innerHTML += `<br><span style="color:var(--accent);">${msg}</span>`;
+    }
+}
+
+function resetQuiz() {
+    initQuiz();
+    document.getElementById("quiz").scrollIntoView({behavior: "smooth"});
+}
+
+initQuiz();
+</script>
+</body>
+</html>
